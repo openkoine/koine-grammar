@@ -1,0 +1,19 @@
+# koine.yaml — repo genesis manifest.
+# Repo identity, determinacy, sanctioned roots, enabled extensions. Repo-level
+# only: no purpose/goal/claim, and no node-level relations. History carried by git.
+# base_schema is the one inclusion that is not an entry (D-21); extensions is derived
+# from the inclusion P entries (R-19) and lint checks the two agree.
+
+format_version: 1
+id: becbb637-2b4e-44e8-aa7c-d2fe72591795
+slug: koine-grammar
+title: Koine Grammar
+description: >
+  The self-hosting corpus that specifies the koine process.
+base_schema: "1.0.0"
+determinacy:
+  line_endings: unix
+  encoding: utf-8
+roots:
+  - dec2d24d-ee37-4956-901b-2ca904686e70   # I-1 — Purpose
+extensions: []

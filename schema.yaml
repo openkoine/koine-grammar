@@ -1,0 +1,66 @@
+# koine-grammar — machine-readable authority. Greppable; tool-maintained.
+
+version: "1.0.0"          # what koine.yaml's base_schema pins
+
+kinds:                    # modal force of the statement (D-5); layer follows from kind (I-4)
+  I: invariant            # stipulative — entrenched, root-eligible, amended only (I-5)
+  D: distinction          # stipulative
+  P: parameter            # stipulative
+  R: rule                # derived — test
+  E: empirical            # derived — observation
+  L: lacuna               # neither — a declared absence, first-class
+
+layer_of_kind:            # warrant layer, derived from D-5 (I-4); lint scopes R-8 and provenance by it
+  stipulative: [I, D, P]
+  derived:     [R, E]
+  none:        [L]
+
+rank:                     # dependency order, highest first — R-24: an edge never points down
+  - [I]
+  - [D, P]
+  - [R, E]
+  - [L]
+
+status:      [settled, provisional, conditional, suspended, superseded, cancelled]
+enforcement: [mechanical, detectable, human, gap]   # graded by the verification ceiling (D-3)
+edge_as:     [peer, derives-from, supersedes, superseded-by]   # direction rule R-24
+
+# Working-surface deliberation (decisions). A decision is not a lexicon entry: it
+# carries no kind and ages on the working surface until it exits by one of D-15's paths.
+decision_status: [open, conditional, rejected]
+locus:           [canon-candidate, operational, downstream]   # D-14
+
+# Docket (working-surface matters). Reserved namespace disjoint from kinds.
+matter_prefix: M
+
+# Editorial seats (D-13). A value is a person's name or a role registered in P-4 and resolves
+# to named humans; an agent-filled seat names the human who convened it (D-13).
+seats: [proposer, reviewer, approver]
+
+inclusion_relation: D-21     # the entry every inclusion P derives from (D-21)
+
+keys:
+  entry:                                  # lexicon/*.md front-matter
+    required:       [handle, id, kind, status]
+    rule_requires: [enforcement]
+    conditional_requires:       [predicate]
+    empirical_requires:         [predicate]
+    empirical_settled_requires: [observation]
+    optional:       [rationale, proposer, reviewer, approver, origin, extension]   # seats: Gen 0 by seal manifest; Gen 1+ per entry (R-17); extension: inclusion P only (D-21)
+  decision:                               # working.md yaml entries
+    required:       [handle, id, statement, status]
+    conditional_requires: [predicate]
+    optional:       [decided, grounds, locus, proposer, reviewer, approver, owner, relates, rationale, origin]   # origin: originating koine identity + entry handle (R-25)
+
+label_max_words: 3
+
+surfaces:            # D-8 — role -> path
+  lexicon:     lexicon/
+  working:     working.md
+  suspense:    suspense.md
+  rationale:   rationale/
+  generations: generations/
+
+derived: [graph.json, lexicon.md]   # generated from the lexicon; never hand-authored (R-19)
+derived_blocks:            # derived spans inside otherwise-authored files (R-19)
+  koine.yaml: [extensions]

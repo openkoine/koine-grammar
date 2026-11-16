@@ -1,0 +1,12 @@
+# Determinacy. This repo's blob-SHA space is LF; genesis-fixed in koine.yaml.
+# Working-tree bytes equal blob bytes: normalization never fires because
+# nothing is authored in any other ending.
+* text=auto eol=lf
+*.md   text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+*.py   text eol=lf
+*.json text eol=lf
+*.png binary
+*.zip binary
+*.pyc binary
