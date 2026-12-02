@@ -8,19 +8,19 @@ The full account of the medium, its two constraints, and this corpus's generalit
 
 ## Working here
 
-- Enter by traversing from the entry your matter touches: `python3 tools/koine_traverse.py <id> <degree>`.
+- Enter by traversing from the entry your matter touches: `koine-traverse <id> <degree>`.
 - `schema.yaml` is the authority for enums, key sets, and surfaces. `graph.json` and `lexicon.md` are derived, and so is the `extensions` block of `koine.yaml`; never hand-edit them (R-19).
-- Tools need Python 3 and PyYAML: `pip install pyyaml`. Tests: `python3 -m unittest discover -s tests`. Commands are written `python3`; where the interpreter is named `python`, as on Windows, use that.
-- Validate before committing: `python3 tools/koine_lint.py && python3 tools/koine_build.py --check`.
+- The checker is [`koine-check`](https://github.com/OpenKoine/koine-check), installed on its own; this repository carries no copy of it. It needs Python 3.11+ and PyYAML: `pip install "koine-check @ git+https://github.com/OpenKoine/koine-check"`. Its commands read the koine in the current directory, or the one `--root` names.
+- Validate before committing: `koine-lint && koine-build --check`.
 - Prose is one line per paragraph; let your editor soft-wrap. A hard wrap splits phrases that a reader may search for and turns a one-word edit into a multi-line diff (R-19).
-- Before any boundary that loses context, run `python3 tools/koine_gate.py`.
+- Before any boundary that loses context, run `koine-gate`.
 
 ## Licensing
 
 Four layers, one grant each. Everything is given away except the name.
 
 - Prose — the corpus and its surfaces (`lexicon/`, `rationale/`, `working.md`, `suspense.md`, `generations/`, `orient.md`, `AGENTS.md`, this file) and the derived views `lexicon.md` and `graph.json`: Creative Commons Attribution 4.0 International, `LICENSE-CC-BY-4.0`.
-- Schema and toolchain — `schema.yaml`, `koine.yaml`, `tools/`, `tests/`, and the repository dotfiles: Apache License 2.0, `LICENSE`.
+- Schema — `schema.yaml`, `koine.yaml`, and the repository dotfiles: Apache License 2.0, `LICENSE`.
 - Patents — the Open Web Foundation Final Specification Agreement 1.0, Patent Only, reproduced verbatim and executed by OpenKoine Foundation, Inc. for each sealed generation, with an addendum identifying the Specification and its required portions (D-16): `PATENTS`. A royalty-free, irrevocable non-assert reaching conformant implementations of a listed generation and nothing else.
 - Marks — none. No license in this repository grants any trademark right; OpenKoine and the OpenKoine marks identify OpenKoine and are expressly excluded from every grant above.
 

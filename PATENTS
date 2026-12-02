@@ -187,9 +187,7 @@ A.3. Specification. For each Sealed Generation listed in A.7, the Specification
    Generation whose status is settled, together with the schema.yaml that
    generation's koine.yaml pins. It does not include entries of any other status;
    the working, suspense, rationale, or generations surfaces; any paratext or commentary; the
-   toolchain under tools/ or tests/ (licensed separately under LICENSE); or any
-   other repository, including any koine authored against the
-   Specification.
+   toolchain that reads or checks the Corpus, whether carried in the Corpus at that Sealed Generation (as under tools/ and tests/ at gen-0, licensed separately under LICENSE) or held in another repository; or any other repository, including any koine authored against the Specification.
 
 A.4. Required portions. The "required portions of the Specification", as the
    agreement uses that phrase, are the properties an implementation must satisfy
